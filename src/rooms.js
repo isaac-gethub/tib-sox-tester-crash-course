@@ -40,7 +40,7 @@ function install(){
  var home=document.createElement('div');home.id='home';home.hidden=true;document.body.appendChild(home);
  function place(){var h=document.querySelector('header').getBoundingClientRect().bottom,f=document.querySelector('footer').getBoundingClientRect().height;home.style.top=h+'px';home.style.bottom=f+'px'}
  function showHome(){var rooms=build(),adm=rooms.some(function(o){return o.r.admin});
-  home.innerHTML='<div class="hw"><div class="ht"><div><h2>SOX Tester Crash Course</h2><div class="hs">Pick the room for where you are now</div></div><span class="tag">'+(adm?'Instructor view':'Trainee view')+'</span></div><div class="cards">'+rooms.map(function(o,i){var n=o.groups.reduce(function(a,g){return a+g.files.length},0),ns='';
+  home.innerHTML='<div class="hw"><div class="ht"><div><h2>SAP Controls 360 Crash Course</h2><div class="hs">Pick the room for where you are now</div></div><span class="tag">'+(adm?'Instructor view':'Trainee view')+'</span></div><div class="cards">'+rooms.map(function(o,i){var n=o.groups.reduce(function(a,g){return a+g.files.length},0),ns='';
    return '<div class="card'+(o.r.admin?' adm':'')+(S.room===i&&!S.f.q.trim()&&S.sec<0?' cur':'')+'" data-r="'+i+'"><span class="cs">'+(o.r.admin?'🔒 ':'')+esc(o.r.step)+'</span><span class="cn">'+o.r.ic+' '+esc(o.r.n)+'</span><span class="cd">'+esc(o.r.h)+'</span><span class="cc">'+ns+n+' item'+(n===1?'':'s')+'</span></div>'}).join('')+'</div></div>';
   place();document.body.classList.remove('tree-open');home.hidden=false;home.scrollTop=0}
  function hideHome(){home.hidden=true}

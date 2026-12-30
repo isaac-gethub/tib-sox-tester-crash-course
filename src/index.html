@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAP Controls 360 Crash Course | TIB Systems</title>
+<title>SAP Controls 360 | TIB Systems</title>
 <style>
 :root{--bg:#f4f6f9;--panel:#fff;--ink:#1c2430;--muted:#667085;--line:#e3e7ee;--accent:#0b5cad;--accent-ink:#fff;--soft:#e8f1fc;--sel:#d6e7fb;--mark:#ffe58a;--err:#b42318}
 @media (prefers-color-scheme:dark){:root{--bg:#11151b;--panel:#191f27;--ink:#e6eaf0;--muted:#98a2b3;--line:#2a3340;--accent:#5aa2ef;--accent-ink:#0b1420;--soft:#1c2a3b;--sel:#22374f;--mark:#7a6510;--err:#f97066}}
@@ -197,7 +197,7 @@ footer{display:flex;justify-content:space-between;gap:8px;padding:4px 12px;backg
 </head>
 <body>
 <div id="login"><form id="loginForm">
-  <h1>SAP Controls 360 Crash Course</h1>
+  <h1>SAP Controls 360</h1>
   <p>Sign in with your TIB Systems account.</p>
   <input type="email" id="lEmail" placeholder="Email" autocomplete="username" required>
   <input type="password" id="lPass" placeholder="Password" autocomplete="current-password" required>
@@ -216,11 +216,12 @@ footer{display:flex;justify-content:space-between;gap:8px;padding:4px 12px;backg
 
 <header>
  <div class="titlebar">
-  <div class="tleft">TIB Systems LLC<br><a class="xlink" href="https://tib-controls-tester-crash-course.vercel.app/" target="_blank" rel="noopener" title="Next level: the Controls Tester Crash Course, from tester to advanced (separate enrolment)">🚀 Controls course: tester to advanced</a><br><a class="xlink" href="https://tib-non-sap-self-study.vercel.app/" target="_blank" rel="noopener">Non-SAP Self-Study</a></div>
-  <div class="ttl"><h1>SAP Controls 360 <span>Crash Course</span></h1><small>SAP SOX / ITGC · Two live projects<span class="aud2"> · For Consultants and Lead Consultants</span></small></div>
+  <div class="tleft"><a class="xlink" href="https://tib-sox-tester-reader-package.vercel.app">&larr; Back to the Reader</a><br><a class="xlink" href="https://tib-advanced-controls-skills.vercel.app/" target="_blank" rel="noopener" title="Advanced Skills (practice)">🚀 Advanced Skills (practice)</a><br><a class="xlink" href="https://tib-non-sap-self-study.vercel.app/" target="_blank" rel="noopener">Non-SAP Self-Study</a></div>
+  <div class="ttl"><h1>SAP Controls 360</h1><small>SAP SOX / ITGC · Two live projects<span class="aud2"> · For Consultants and Lead Consultants</span></small></div>
   <div class="hbtns">
    <span class="who" id="who"></span>
-   <a class="xlink xl2" href="https://tib-controls-tester-crash-course.vercel.app/" target="_blank" rel="noopener" title="Next level: the Controls Tester Crash Course, from tester to advanced (separate enrolment)">🚀 Controls course</a>
+   <a class="xlink xl2" href="https://tib-sox-tester-reader-package.vercel.app">&larr; Reader</a>
+   <a class="xlink xl2" href="https://tib-advanced-controls-skills.vercel.app/" target="_blank" rel="noopener" title="Advanced Skills (practice)">🚀 Advanced Skills (practice)</a>
    <a class="xlink xl2" href="https://tib-non-sap-self-study.vercel.app/" target="_blank" rel="noopener">Non-SAP Self-Study</a>
    <button id="btnGuide" title="How this app is laid out and how to move through the course">🧭 App guide</button>
    <button id="btnAdmin" hidden>👥 Admin</button>
@@ -426,7 +427,7 @@ async function audSetup(f){
   let last=0;el.addEventListener('timeupdate',()=>{if(ACTS[f.name])actSync(el.currentTime);if(Math.abs(el.currentTime-last)>5){last=el.currentTime;lsSet(posKey(f),String(Math.floor(el.currentTime)))}});
   el.addEventListener('ended',()=>lsSet(posKey(f),'0'));
   el.addEventListener('play',()=>{if(TTS.on)ttsStop();el.playbackRate=AU.rate;
-    if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:f.title,artist:'TIB Systems — SAP Controls 360 Crash Course',album:COURSE[f.sec].s});
+    if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:f.title,artist:'TIB Systems — SAP Controls 360',album:COURSE[f.sec].s});
       navigator.mediaSession.setActionHandler('seekbackward',()=>{el.currentTime=Math.max(0,el.currentTime-30)});
       navigator.mediaSession.setActionHandler('seekforward',()=>{el.currentTime=Math.min(el.duration||1e9,el.currentTime+30)});}catch(e){}}});
 }
